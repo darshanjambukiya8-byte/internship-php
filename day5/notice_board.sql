@@ -159,3 +159,16 @@ COMMIT;
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+-- SELECT
+SELECT * FROM notices;
+-- INSERT
+INSERT INTO categories (name) VALUES ('Holiday');
+-- UPDATE
+UPDATE notices SET title = 'New exam date' WHERE id = 1;
+-- DELETE
+DELETE FROM categories WHERE name = 'Holiday';
+-- JOIN
+SELECT n.title, u.name AS author, c.name AS category
+FROM notices n
+JOIN users u ON n.user_id = u.id
+JOIN categories c ON n.category_id = c.id;
